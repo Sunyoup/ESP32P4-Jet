@@ -4,10 +4,11 @@ This is an application of CubeCoders' Jet (https://github.com/CubeCoders/Jet) 3D
 
 ## Hardware
 
-This is desinged for Waveshare's ESP32-P4-WIFI6-POE-ETH board & 5-DSI-TOUCH-A LCD display:
+This is desinged for Waveshare's ESP32-P4-WIFI6-POE-ETH board & 5-DSI-TOUCH-A or 10.1-DSI-TOUCH-A LCD display:
 
 - https://docs.waveshare.com/ESP32-P4-WIFI6-POE-ETH
-- https://www.waveshare.com/wiki/5-DSI-TOUCH-A?srsltid=AfmBOoqJHMFsEj88ozwSaozcvow9fhw7FGydK1QIuFCG_sB9le9H1Off
+- https://www.waveshare.com/wiki/5-DSI-TOUCH-A
+- https://www.waveshare.com/wiki/10.1-DSI-TOUCH-A
 
 But you can select other products from Waveshare.
 
@@ -16,7 +17,6 @@ But you can select other products from Waveshare.
 - 3D objects(plane, cube, sphere) are rotating.
 - The camera viewpoint can be moved using touch and drag.
 - Object magnification can be changed using 2 finger touch.
-
 
 ## Instruction
 
@@ -34,8 +34,11 @@ cp JetConfig.hpp components/Jet/src/
 ```
 idf.py menuconfig
 - Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 5-DSI-TOUCH-A Display"
+or
+- Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 10.1-DSI-TOUCH-A Display"
 - Go to "Component config" -> "Hardware Settings" -> "Chip revision" -> "[*] Select ESP32-P4 revisions <3.0 (No >=3.x Support)" : Check.
 - Go to "Component config" -> "ESP System Settings" -> "[ ] Force 400MHz on revision < 3.0 (EXPERIMENTAL)" : Uncheck.
+- Go to "Component config" -> "ESP PSRAM" -> "PSRAM config" -> "Set PSRAM clock speed" -> "(X) 200MHz clock speed"
 (Save sdkconfig)
 idf.py flash monitor
 ```
@@ -44,6 +47,9 @@ or
 
 ```
 cp sdkconfig.ESP32P4 sdkconfig
+- Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 5-DSI-TOUCH-A Display"
+or
+- Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 10.1-DSI-TOUCH-A Display"
 (Save sdkconfig)
 idf.py flash monitor
 ```
@@ -59,7 +65,10 @@ Before the stage of "idf.py menuconfig":
 ```
 idf.py menuconfig
 - Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 5-DSI-TOUCH-A Display"
+or
+- Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 10.1-DSI-TOUCH-A Display"
 - Go to "Component config" -> "Hardware Settings" -> "Chip revision" -> "[ ] Select ESP32-P4 revisions <3.0 (No >=3.x Support)" : Uncheck.
+- Go to "Component config" -> "ESP PSRAM" -> "PSRAM config" -> "Set PSRAM clock speed" -> "(X) 250MHz clock speed"
 (Save sdkconfig)
 idf.py flash monitor
 ```
@@ -68,6 +77,9 @@ or
 
 ```
 cp sdkconfig.ESP32P4X sdkconfig
+- Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 5-DSI-TOUCH-A Display"
+or
+- Go to "Component config" -> "Board Support Package(ESP32-P4)" -> "Display" -> "Select LCD type" -> "Waveshare 10.1-DSI-TOUCH-A Display"
 (Save sdkconfig)
 idf.py flash monitor
 ```

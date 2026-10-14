@@ -19,15 +19,19 @@
 #include "bsp/touch.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_mipi_dsi.h"
+#if CONFIG_BSP_LCD_TYPE_720_1280_5_INCH_A
 #include "esp_lcd_hx8394.h"       // HX8394 MIPI-DSI Driver Component
+#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A
+#include "esp_lcd_jd9365.h"       // JD9365 MIPI-DSI Driver Component
+#endif
 #include "esp_lcd_touch_gt911.h"  // GT911 Touch Driver
 
 #include "Jet.hpp"
 using namespace Renderer;
 
-#define LCD_H_RES          720
-#define LCD_V_RES          1280
-#define LCD_BIT_PER_PIXEL  16 // RGB565
+#define LCD_H_RES          (BSP_LCD_H_RES) //  720
+#define LCD_V_RES          (BSP_LCD_V_RES) // 1280
+#define LCD_BIT_PER_PIXEL  (BSP_LCD_BITS_PER_PIXEL) //  16 // RGB565
 
 #define LCD_BUFFER_SIZE    (LCD_H_RES * LCD_V_RES * sizeof(uint16_t))
 #define DEPTH_BUFFER_SIZE  (LCD_BUFFER_SIZE)
@@ -117,6 +121,18 @@ static esp_err_t disp_mirror_hx8394(esp_lcd_panel_io_handle_t io, mirrortype_t m
     ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, 0x36, (uint8_t[]){data,}, 1), TAG, "send command failed");
     return ESP_OK;
 }
+#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A
+enum mirrortype_t { MIRROR_NO, MIRROR_X, MIRROR_Y, MIRROR_XY };
+static esp_err_t disp_mirror_jd9365(esp_lcd_panel_io_handle_t io, mirrortype_t mirrortype)
+{
+    uint8_t data;
+    if      (mirrortype == MIRROR_NO) data = 0x00;
+    else if (mirrortype == MIRROR_X ) data = 0x02;
+    else if (mirrortype == MIRROR_Y ) data = 0x01;
+    else if (mirrortype == MIRROR_XY) data = 0x03;
+    ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, 0x36, (uint8_t[]){data,}, 1), TAG, "send command failed");
+    return ESP_OK;
+}
 #endif
 
 extern "C" void app_main(void)
@@ -141,6 +157,8 @@ extern "C" void app_main(void)
     //ret = disp_mirror_hx8394(lcd_io, MIRROR_X );
     //ret = disp_mirror_hx8394(lcd_io, MIRROR_Y );
     //ret = disp_mirror_hx8394(lcd_io, MIRROR_XY);
+#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A
+    ret = disp_mirror_jd9365(lcd_io, MIRROR_NO);
 #endif
 
     bsp_display_backlight_on();
