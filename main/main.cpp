@@ -21,7 +21,7 @@
 #include "esp_lcd_mipi_dsi.h"
 #if CONFIG_BSP_LCD_TYPE_720_1280_5_INCH_A
 #include "esp_lcd_hx8394.h"       // HX8394 MIPI-DSI Driver Component
-#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A
+#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A || CONFIG_BSP_LCD_TYPE_800_1280_8_INCH_A
 #include "esp_lcd_jd9365.h"       // JD9365 MIPI-DSI Driver Component
 #endif
 #include "esp_lcd_touch_gt911.h"  // GT911 Touch Driver
@@ -121,7 +121,7 @@ static esp_err_t disp_mirror_hx8394(esp_lcd_panel_io_handle_t io, mirrortype_t m
     ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, 0x36, (uint8_t[]){data,}, 1), TAG, "send command failed");
     return ESP_OK;
 }
-#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A
+#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A || CONFIG_BSP_LCD_TYPE_800_1280_8_INCH_A
 enum mirrortype_t { MIRROR_NO, MIRROR_X, MIRROR_Y, MIRROR_XY };
 static esp_err_t disp_mirror_jd9365(esp_lcd_panel_io_handle_t io, mirrortype_t mirrortype)
 {
@@ -157,7 +157,7 @@ extern "C" void app_main(void)
     //ret = disp_mirror_hx8394(lcd_io, MIRROR_X );
     //ret = disp_mirror_hx8394(lcd_io, MIRROR_Y );
     //ret = disp_mirror_hx8394(lcd_io, MIRROR_XY);
-#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A
+#elif CONFIG_BSP_LCD_TYPE_800_1280_10_1_INCH_A || CONFIG_BSP_LCD_TYPE_800_1280_8_INCH_A
     ret = disp_mirror_jd9365(lcd_io, MIRROR_NO);
 #endif
 
